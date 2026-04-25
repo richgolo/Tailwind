@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BusiCol</title>
+ 
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+ 
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand:   { 500: '#22c55e', 600: '#16a34a', 700: '#15803d' },
+          ink:     '#0f1b2d',
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        },
+        keyframes: {
+          fadeUp: {
+            '0%':   { opacity: '0', transform: 'translateY(20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          }
+        },
+        animation: {
+          'fade-up':       'fadeUp .8s ease-out both',
+          'fade-up-d1':    'fadeUp .8s ease-out .15s both',
+          'fade-up-d2':    'fadeUp .8s ease-out .3s both',
+          'fade-up-d3':    'fadeUp .8s ease-out .45s both',
+        }
+      }
+    }
+  }
+</script>
+ 
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  }
+</style>
+</head>
+ 
+<body class="bg-white text-ink">
+ 
+<!-- ============== HERO + NAV (one section, image background) ============== -->
+<section id="home" class="relative min-h-screen overflow-hidden">
+ 
+  <!-- Background image slides -->
+  <div id="slides" class="absolute inset-0">
+    <!-- Slide 1 -->
+    <div class="slide absolute inset-0 bg-center bg-cover transition-opacity duration-1000 opacity-100"
+         style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=2000&q=80');"></div>
+    <!-- Slide 2 -->
+    <div class="slide absolute inset-0 bg-center bg-cover transition-opacity duration-1000 opacity-0"
+         style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=2000&q=80');"></div>
+    <!-- Slide 3 -->
+    <div class="slide absolute inset-0 bg-center bg-cover transition-opacity duration-1000 opacity-0"
+         style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=2000&q=80');"></div>
+  </div>
+ 
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/30"></div>
+  <div class="absolute inset-0 bg-black/20"></div>
+ 
+  <!-- ============== NAV ============== -->
+  <header id="header" class="relative z-30">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10 flex items-center justify-between py-6">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 text-white">
+        <span class="w-8 h-8 grid place-items-center">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 4 L21 4 L12 22 Z" fill="#22c55e"/>
+            <path d="M8 4 L16 4 L12 12 Z" fill="#0f1b2d" opacity=".25"/>
+          </svg>
+        </span>
+        <span class="text-2xl font-extrabold tracking-tight">BusiCol</span>
+      </a>
+ 
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-9">
+        <a href="#home"     class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition">Home</a>
+        <a href="#about"    class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition">About</a>
+        <a href="#services" class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition">Services</a>
+        <div class="relative group">
+          <a href="#" class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition flex items-center gap-1.5">
+            Blog <i class="fa-solid fa-chevron-down text-[0.65rem] mt-0.5"></i>
+          </a>
+          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-44 bg-white rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">Blog Grid</a>
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">Blog List</a>
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">Single Post</a>
+          </div>
+        </div>
+        <div class="relative group">
+          <a href="#" class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition flex items-center gap-1.5">
+            Pages <i class="fa-solid fa-chevron-down text-[0.65rem] mt-0.5"></i>
+          </a>
+          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-44 bg-white rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">Team</a>
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">Pricing</a>
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">FAQ</a>
+            <a href="#" class="block px-4 py-2 text-[0.9rem] text-ink hover:bg-gray-50 hover:text-brand-600">404 Page</a>
+          </div>
+        </div>
+        <a href="#contact"  class="text-white text-[0.95rem] font-medium hover:text-brand-500 transition">Contact</a>
+      </nav>
+ 
+      <!-- Right side -->
+      <div class="flex items-center gap-4">
+        <button class="hidden lg:grid w-9 h-9 place-items-center text-white hover:text-brand-500 transition" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass text-[0.95rem]"></i>
+        </button>
+        <a href="#contact" class="hidden lg:inline-flex items-center px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-[0.9rem] rounded-md transition">
+          Get a Quote
+        </a>
+        <button id="hamburger" class="lg:hidden text-white text-[1.4rem]" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Divider line under nav (like reference) -->
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      <div class="h-px bg-white/15"></div>
+    </div>
+ 
+    <!-- nav -->
+    <div id="mobileNav" class="lg:hidden hidden absolute left-0 right-0 top-full bg-ink/95 backdrop-blur-sm border-t border-white/10 z-40">
+      <div class="px-6 py-5 flex flex-col gap-4">
+        <a href="#home"     class="text-white font-medium">Home</a>
+        <a href="#about"    class="text-white font-medium">About</a>
+        <a href="#services" class="text-white font-medium">Services</a>
+        <a href="#"         class="text-white font-medium">Blog</a>
+        <a href="#"         class="text-white font-medium">Pages</a>
+        <a href="#contact"  class="text-white font-medium">Contact</a>
+        <a href="#contact" class="inline-flex justify-center px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-[0.9rem] rounded-md transition mt-2">
+          Get a Quote
+        </a>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- hero section -->
+  <div class="relative z-20 max-w-[1280px] mx-auto px-6 lg:px-10 flex items-center min-h-[calc(100vh-100px)]">
+    <div id="heroText" class="max-w-xl text-white py-16 lg:py-20">
+      <span class="inline-block text-brand-500 font-semibold text-[0.8rem] uppercase tracking-[0.18em] mb-5 animate-fade-up">
+        
+      </span>
+      <h1 class="text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.1] mb-6 animate-fade-up-d1">
+        Grow Big With<br/>
+        Musicol Business
+      </h1>
+      <p class="text-white/85 text-[1.05rem] leading-[1.65] mb-9 max-w-[480px] animate-fade-up-d2">
+       Nam libero tempore, cum soluta nobis est eligendi optio <br>
+       cumque nihil impedit quo minus
+      </p>
+      <div class="flex flex-wrap gap-4 animate-fade-up-d3">
+        <a href="#services" class="inline-flex items-center px-7 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition">
+          Our Services
+        </a>
+        <a href="#" class="inline-flex items-center gap-2.5 px-7 py-3.5 border border-white/40 hover:bg-white hover:text-ink text-white font-semibold rounded-md transition">
+          <i class="fa-solid fa-play text-[0.75rem]"></i>
+          See How It Works
+        </a>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ============== CAROUSEL ARROWS ============== -->
+  <button id="prevSlide" aria-label="Previous slide"
+          class="hidden md:grid absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 place-items-center rounded-full border border-white/30 text-white hover:bg-brand-500 hover:border-brand-500 transition">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <button id="nextSlide" aria-label="Next slide"
+          class="hidden md:grid absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 place-items-center rounded-full border border-white/30 text-white hover:bg-brand-500 hover:border-brand-500 transition">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+ 
+  <!-- Slide indicators -->
+  <div id="dots" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-2.5">
+    <button data-i="0" class="dot w-8 h-1 rounded-full bg-brand-500 transition-all"></button>
+    <button data-i="1" class="dot w-4 h-1 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+    <button data-i="2" class="dot w-4 h-1 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+  </div>
+</section>
+ 
+<!-- ============== Placeholder for next sections ============== -->
+<section id="services" class="py-24 bg-gray-50 text-center">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-4">Explore Our Solutions</h2>
+    <p class="text-gray-600 max-w-xl mx-auto">Add the rest of your sections here — services grid, about, projects, team, testimonials, blog, contact, footer.</p>
+  </div>
+</section>
+ 
+</body>
+</html>
